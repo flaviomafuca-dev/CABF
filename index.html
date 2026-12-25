@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colégio Académico Bright Future (CABF) | Construindo juntos um futuro brilhante</title>
+  <meta name="description" content="Colégio Académico Bright Future (CABF) em Moçambique. Educação de qualidade, formação humana e desenvolvimento de competências para os desafios do futuro." />
+  <meta property="og:title" content="Colégio Académico Bright Future (CABF)" />
+  <meta property="og:description" content="Construindo juntos um futuro brilhante. Conheça a nossa instituição, proposta educativa e processo de inscrição." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cabf: {
+              primary: '#153E75',    // Azul institucional
+              secondary: '#2563A6',  // Azul secundário
+              light: '#EAF2FA',      // Azul claro
+              surface: '#F5F7FA',    // Cinza suave
+              text: '#17212F',       // Texto principal
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 12px 35px -10px rgba(21, 62, 117, 0.10)',
+            'card-hover': '0 20px 45px -12px rgba(21, 62, 117, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #17212F;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid #2563A6;
+      outline-offset: 2px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Decorative subtle rotation for collage arcs */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 32s linear infinite;
+    }
+
+    /* Sticky header shadow on scroll */
+    header.is-scrolled {
+      box-shadow: 0 8px 24px -10px rgba(21, 62, 117, 0.12);
+    }
+
+    /* Mobile menu drawer transition */
+    #mobile-menu {
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-slow { animation: none !important; }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+  <link rel="icon" href="assets/images/fachada-cabf.webp" type="image/webp" /></head>
+<body class="antialiased selection:bg-cabf-light selection:text-cabf-primary">
+
+  <!-- ================= 1. TOP UTILITY BAR (#153E75) ================= -->
+  <div class="bg-cabf-primary text-white text-xs hidden sm:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+      <!-- Left: Email & Location -->
+      <div class="flex items-center gap-6">
+        <a href="#contactos" class="flex items-center gap-1.5 text-blue-50 hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-200"></i>
+          <span>impbfuture@gmail.com</span>
+        </a>
+        <div class="flex items-center gap-1.5 text-blue-50">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-200"></i>
+          <span>Moçambique</span>
+        </div>
+      </div>
+
+      <!-- Right: Admissions & Social Icons -->
+      <div class="flex items-center gap-5">
+        <a href="#inscricoes" class="font-medium text-blue-50 hover:text-white transition-colors">
+          Inscrições
+        </a>
+        <span class="h-3.5 w-px bg-white/25"></span>
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="Facebook" class="text-blue-100 hover:text-white transition-colors">
+            <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="#" aria-label="Twitter" class="text-blue-100 hover:text-white transition-colors">
+            <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="text-blue-100 hover:text-white transition-colors">
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. MAIN NAVIGATION HEADER ================= -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white border-b border-slate-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Circular CABF Emblem Logo -->
+        <a href="#inicio" class="flex items-center gap-3 group" aria-label="Colégio Académico Bright Future - Início">
+          <div class="w-12 h-12 rounded-full border-2 border-cabf-primary bg-white flex items-center justify-center shrink-0 group-hover:bg-cabf-light transition-colors">
+            <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="#153E75" stroke-width="1.8" stroke-dasharray="2 2"/>
+              <path d="M14 21C17.5 19.5 21 20 24 22C27 20 30.5 19.5 34 21V31C30.5 29.5 27 30 24 32C21 30 17.5 29.5 14 31V21Z" fill="#153E75"/>
+              <path d="M24 22V32" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M19 14L24 11L29 14L24 17L19 14Z" fill="#2563A6"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-[15px] sm:text-base tracking-tight text-cabf-primary uppercase">Colégio Académico</span>
+            <span class="block font-extrabold text-[15px] sm:text-base tracking-tight text-cabf-primary uppercase">Bright Future</span>
+            <span class="block text-[10px] text-slate-500 font-medium">Construindo juntos um futuro brilhante.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
+          <a href="#inicio" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Início</a>
+          <a href="#sobre" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Sobre Nós</a>
+          <a href="#ensino" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Ensino</a>
+          <a href="#instalacoes" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Instalações</a>
+          <a href="#galeria" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Galeria</a>
+          <a href="#missao" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Notícias</a>
+          <a href="#contactos" class="text-sm font-medium text-cabf-text hover:text-cabf-primary transition-colors">Contactos</a>
+        </nav>
+
+        <!-- Pill Button + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#inscricoes" class="hidden sm:inline-flex items-center justify-center bg-cabf-primary hover:bg-cabf-secondary text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm hover:shadow transition-all duration-200">
+            Inscrições Abertas
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-cabf-primary hover:bg-cabf-light transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+            <i data-lucide="menu" id="icon-menu" class="w-6 h-6"></i>
+            <i data-lucide="x" id="icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="lg:hidden max-h-0 opacity-0 overflow-hidden bg-white border-t border-slate-100">
+      <nav class="px-4 py-4 space-y-1" aria-label="Navegação mobile">
+        <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Início</a>
+        <a href="#sobre" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Sobre Nós</a>
+        <a href="#ensino" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Ensino</a>
+        <a href="#instalacoes" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Instalações</a>
+        <a href="#galeria" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Galeria</a>
+        <a href="#contactos" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-cabf-text hover:bg-cabf-light hover:text-cabf-primary">Contactos</a>
+        <div class="pt-3 mt-2 border-t border-slate-100">
+          <a href="#inscricoes" class="mobile-link flex items-center justify-center w-full bg-cabf-primary hover:bg-cabf-secondary text-white text-sm font-semibold px-5 py-3 rounded-full">
+            Inscrições Abertas
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 3. HERO SECTION (Two-Column Split Layout) ================= -->
+    <section id="inicio" class="relative bg-cabf-surface overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:min-h-[600px]">
+        
+        <!-- Left Column: Copy & Buttons -->
+        <div class="lg:col-span-6 flex items-center justify-end px-4 sm:px-6 lg:px-12 py-14 lg:py-20 lg:pb-32">
+          <div class="w-full max-w-xl reveal is-visible">
+            <p class="text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider mb-4">
+              Colégio Académico Bright Future | CABF
+            </p>
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-cabf-text leading-[1.1] tracking-tight mb-6">
+              Educar hoje.<br />
+              Construir o futuro<br />
+              de amanhã.
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8 max-w-lg">
+              No Colégio Académico Bright Future, acreditamos que cada estudante tem potencial para alcançar grandes conquistas. Trabalhamos diariamente para proporcionar uma educação de qualidade num ambiente de aprendizagem, crescimento e desenvolvimento.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#inscricoes" class="inline-flex items-center justify-center bg-cabf-primary hover:bg-cabf-secondary text-white text-sm font-semibold px-7 py-3.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200">
+                Faça a sua inscrição
+              </a>
+              <a href="#sobre" class="inline-flex items-center justify-center bg-white hover:bg-cabf-light text-cabf-primary border border-slate-200 hover:border-cabf-secondary text-sm font-semibold px-7 py-3.5 rounded-lg transition-all duration-200">
+                Conheça a nossa instituição
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Full-bleed School Facade Photo -->
+        <div class="lg:col-span-6 relative min-h-[360px] lg:min-h-full overflow-hidden bg-cabf-light">
+          <img
+            src="assets/images/fachada-cabf.webp"
+            
+            alt="Fachada do Colégio Académico Bright Future (CABF) sob céu azul"
+            class="w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-700"
+            loading="eager"
+          />
+          <div class="hidden lg:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-cabf-surface/60 to-transparent pointer-events-none"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. THREE OVERLAPPING FEATURE CARDS ================= -->
+    <section class="relative z-20 -mt-14 lg:-mt-20 px-4 sm:px-6 lg:px-8" aria-label="Pilares principais">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Card 1 -->
+          <div class="bg-white rounded-xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 reveal">
+            <div class="w-12 h-12 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cabf-text mb-1.5">Excelência Académica</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ambiente educativo organizado e focado no rigor pedagógico, estimulando o pensamento crítico e o sucesso escolar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white rounded-xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cabf-text mb-1.5">Formação Humana</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Valorizamos o respeito, a disciplina, a integridade e a responsabilidade na formação integral de cada estudante.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+              <i data-lucide="lightbulb" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cabf-text mb-1.5">Desenvolvimento & Inovação</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Incentivamos competências para os desafios do futuro através de metodologias modernas e acompanhamento próximo.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ABOUT US SECTION ("SOBRE NÓS") ================= -->
+    <section id="sobre" class="py-20 lg:py-28 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Left: 3-Photo Student Collage with Decorative Circular Accents -->
+          <div class="lg:col-span-6 relative reveal">
+            <!-- Delicate light blue vector arcs matching the reference -->
+            <svg class="hidden sm:block absolute -top-8 left-1/3 w-36 h-36 text-cabf-light pointer-events-none spin-slow" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8"/>
+            </svg>
+            <svg class="hidden sm:block absolute -bottom-8 left-10 w-44 h-44 text-cabf-secondary/15 pointer-events-none" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+              <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-12 gap-4 items-center">
+              <!-- Two stacked smaller images on left -->
+              <div class="col-span-5 space-y-4">
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cabf-surface">
+                  <img src="assets/images/3.jpeg" alt="Fachada real do Colégio Académico Bright Future" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cabf-surface">
+                  <img src="assets/images/2.jpeg" alt="Fachada real do Colégio Académico Bright Future" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+              </div>
+              <!-- One tall feature image on right -->
+              <div class="col-span-7">
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/5] bg-cabf-light">
+                  <img
+                    src="assets/images/1.jpeg"
+                    
+                    alt="Estudantes no campus do Colégio Académico Bright Future"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Copy & Checkmarks -->
+          <div class="lg:col-span-6 reveal reveal-delay-1">
+            <span class="inline-block text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider mb-3">
+              Sobre Nós
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cabf-text tracking-tight leading-tight mb-6">
+              Uma instituição comprometida com o futuro.
+            </h2>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              O Colégio Académico Bright Future é uma instituição de ensino comprometida com a formação académica e humana dos seus estudantes. Através de um ambiente educativo organizado, procuramos incentivar o conhecimento, a responsabilidade, a disciplina e o desenvolvimento de competências para os desafios do futuro.
+            </p>
+
+            <ul class="space-y-3.5 mb-9">
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-cabf-text">
+                <span class="w-5 h-5 rounded-full bg-cabf-light text-cabf-secondary flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Excelência académica &amp; rigor pedagógico</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-cabf-text">
+                <span class="w-5 h-5 rounded-full bg-cabf-light text-cabf-secondary flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Formação humana e valores cívicos</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-cabf-text">
+                <span class="w-5 h-5 rounded-full bg-cabf-light text-cabf-secondary flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Desenvolvimento e inovação contínua</span>
+              </li>
+            </ul>
+
+            <a href="#missao" class="inline-flex items-center justify-center bg-cabf-primary hover:bg-cabf-secondary text-white text-sm font-semibold px-7 py-3 rounded-full shadow-sm hover:shadow transition-colors">
+              Saber Mais Sobre Nós
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- ================= 7A. MISSÃO, VISÃO E VALORES ================= -->
+    <section id="missao" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider">Identidade Institucional</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cabf-text mt-2 tracking-tight">Missão, Visão e Valores</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-cabf-surface rounded-2xl p-8 border border-slate-200/70 hover:shadow-card transition-shadow reveal">
+            <div class="w-12 h-12 rounded-xl bg-white text-cabf-primary shadow-sm flex items-center justify-center mb-5">
+              <i data-lucide="target" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-cabf-primary mb-3">Missão</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Promover uma educação de qualidade, contribuindo para a formação de estudantes preparados para enfrentar os desafios académicos, sociais e profissionais.
+            </p>
+          </div>
+
+          <div class="bg-cabf-surface rounded-2xl p-8 border border-slate-200/70 hover:shadow-card transition-shadow reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-xl bg-white text-cabf-primary shadow-sm flex items-center justify-center mb-5">
+              <i data-lucide="eye" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-cabf-primary mb-3">Visão</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Ser uma instituição de referência na formação de cidadãos responsáveis, competentes e comprometidos com o desenvolvimento da sociedade.
+            </p>
+          </div>
+
+          <div class="bg-cabf-surface rounded-2xl p-8 border border-slate-200/70 hover:shadow-card transition-shadow reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-xl bg-white text-cabf-primary shadow-sm flex items-center justify-center mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-cabf-primary mb-4">Valores</h3>
+            <div class="grid grid-cols-2 gap-3 text-sm font-medium text-cabf-text">
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Responsabilidade</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Disciplina</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Respeito</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Excelência</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Integridade</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cabf-secondary"></span>Compromisso</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7B. ENSINO E FORMAÇÃO ================= -->
+    <section id="ensino" class="py-20 bg-cabf-surface border-t border-slate-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider">Ensino e Formação</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cabf-text mt-2 tracking-tight">
+              Aprendizagem que prepara para o futuro.
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 max-w-md">
+            Cartões estruturados para atualização oficial dos níveis de ensino, classes e turnos do CABF.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 hover:shadow-card transition-all reveal">
+            <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center mb-4">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cabf-text mb-2">Níveis de Ensino</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              O Colégio Académico Bright Future (CABF) leciona os níveis de Pré-Escola, Ensino Primário e Ensino Secundário.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 hover:shadow-card transition-all reveal reveal-delay-1">
+            <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center mb-4">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cabf-text mb-2">Classes</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Matrículas abertas para a Pré-Escola e da 1ª à 12ª Classe, organizadas nos seguintes ciclos: 1ª à 2ª Classe, 3ª à 6ª Classe, 7ª à 9ª Classe e 10ª à 12ª Classe.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 hover:shadow-card transition-all reveal reveal-delay-2">
+            <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center mb-4">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cabf-text mb-2">Turnos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              As aulas no Colégio Académico Bright Future (CABF) decorrem nos turnos da Manhã e da Tarde, oferecendo maior flexibilidade às famílias na organização da rotina escolar dos alunos.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 hover:shadow-card transition-all reveal reveal-delay-3">
+            <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center mb-4">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cabf-text mb-2">Informações Académicas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Para efetivar a matrícula (Edital 2027, aberto de 01 de outubro de 2026 a 31 de janeiro de 2027), deve apresentar o Processo do Aluno, Cópia de Cédula ou BI e 2 Fotos Tipo Passe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7C. INSTALAÇÕES & GALERIA ================= -->
+    <section id="instalacoes" class="py-20 bg-white">
+      <div id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider">Instalações &amp; Galeria</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cabf-text mt-2 tracking-tight">Conheça o nosso espaço</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar galeria">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cabf-primary text-white transition-colors">
+              Todas
+            </button>
+            <button type="button" data-filter="fachada" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cabf-surface text-slate-700 hover:bg-cabf-light hover:text-cabf-primary transition-colors">
+              Fachada
+            </button>
+            <button type="button" data-filter="salas" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cabf-surface text-slate-700 hover:bg-cabf-light hover:text-cabf-primary transition-colors">
+              Salas de aula
+            </button>
+            <button type="button" data-filter="espacos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cabf-surface text-slate-700 hover:bg-cabf-light hover:text-cabf-primary transition-colors">
+              Espaços comuns
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cabf-surface text-left" data-category="fachada" data-src="assets/images/fachada-cabf.webp" data-caption="Fachada do Colégio Académico Bright Future (CABF)">
+            <img
+              src="assets/images/fachada-cabf.webp"
+              
+              alt="Fachada principal do Colégio Académico Bright Future"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E2A50]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+              <div>
+                <span class="text-xs font-semibold text-blue-200 uppercase">Fachada</span>
+                <p class="text-white font-semibold text-sm">Fachada Principal — CABF</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cabf-surface text-left" data-category="salas" data-src="assets/images/fachada-cabf.webp" data-caption="Salas de aula do CABF [Substituir por fotografia real]">
+            <img src="assets/images/sala.jpeg" alt="Fotografia da instituição; substituir por fotografia das salas de aula quando disponível" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E2A50]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+              <div>
+                <span class="text-xs font-semibold text-blue-200 uppercase">Salas de aula</span>
+                <p class="text-white font-semibold text-sm">Espaço de Aprendizagem</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cabf-surface text-left" data-category="espacos" data-src="assets/images/fachada-cabf.webp" data-caption="Áreas comuns e pátio escolar [Substituir por fotografia real]">
+            <img src="assets/images/patio.jpeg" alt="Fotografia da instituição; substituir por fotografia dos espaços comuns quando disponível" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E2A50]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+              <div>
+                <span class="text-xs font-semibold text-blue-200 uppercase">Espaços comuns</span>
+                <p class="text-white font-semibold text-sm">Convivência e Pátio</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7D. BANNER DE INSCRIÇÕES ABERTAS ================= -->
+    <section id="inscricoes" class="py-20 bg-cabf-primary relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cabf-secondary/30 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-cabf-light text-xs font-semibold uppercase tracking-widest mb-5">
+          Inscrições
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5">
+          Construa connosco um futuro brilhante.
+        </h2>
+        <p class="text-base sm:text-lg text-blue-100/90 max-w-2xl mx-auto leading-relaxed mb-9">
+          Faça parte da comunidade académica Bright Future. Entre em contacto connosco e obtenha informações sobre o processo de inscrição.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contactos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-cabf-primary hover:bg-cabf-light font-bold px-8 py-3.5 rounded-full shadow-lg transition-colors">
+            <span>Solicitar informações</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contactos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1E8E5A] hover:bg-[#18764B] text-white font-semibold px-8 py-3.5 rounded-full shadow-lg transition-colors">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Falar pelo WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7E. CONTACTOS & LOCALIZAÇÃO ================= -->
+    <section id="contactos" class="py-20 bg-cabf-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs sm:text-sm font-bold text-cabf-secondary uppercase tracking-wider">Fale Connosco</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cabf-text mt-2 tracking-tight">Contactos e localização</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 reveal">
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/70 shadow-card space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cabf-text text-sm">Endereço</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Chimoio, Manica, Moçambique 
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cabf-text text-sm">Telefone / WhatsApp</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">862715800</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cabf-text text-sm">Email</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">impbfuture@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cabf-light text-cabf-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cabf-text text-sm">Horário de atendimento</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Segunda a Sexta 07h/16h</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6 reveal reveal-delay-1">
+            <form id="form-contacto" class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200/70 shadow-card space-y-4" novalidate>
+              <h3 class="text-xl font-bold text-cabf-primary">Enviar Mensagem</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nome" class="block text-xs font-semibold text-cabf-text uppercase tracking-wider mb-1.5">Nome completo *</label>
+                  <input type="text" id="nome" name="nome" required placeholder="O seu nome" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-cabf-secondary focus:ring-2 focus:ring-cabf-light outline-none transition" />
+                </div>
+                <div>
+                  <label for="contacto" class="block text-xs font-semibold text-cabf-text uppercase tracking-wider mb-1.5">Telefone ou Email *</label>
+                  <input type="text" id="contacto" name="contacto" required placeholder="Ex.: contacto@exemplo.mz" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-cabf-secondary focus:ring-2 focus:ring-cabf-light outline-none transition" />
+                </div>
+              </div>
+              <div>
+                <label for="mensagem" class="block text-xs font-semibold text-cabf-text uppercase tracking-wider mb-1.5">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" rows="3" required placeholder="Escreva o seu pedido de informação..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-cabf-secondary focus:ring-2 focus:ring-cabf-light outline-none transition resize-none"></textarea>
+              </div>
+              <div id="form-feedback" class="hidden text-sm font-medium p-3.5 rounded-lg" role="status"></div>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 bg-cabf-primary hover:bg-cabf-secondary text-white font-semibold px-7 py-3 rounded-full shadow-sm transition-colors">
+                <span>Enviar mensagem</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <div class="bg-white rounded-2xl p-3 border border-slate-200/70 shadow-card">
+              <div class="w-full h-48 rounded-xl bg-cabf-light/70 border border-dashed border-cabf-secondary/40 flex flex-col items-center justify-center text-center p-6">
+                <i data-lucide="map" class="w-8 h-8 text-cabf-secondary mb-2"></i>
+                <p class="font-semibold text-cabf-primary text-sm">Mapa de Localização (Google Maps)</p>
+                <p class="text-xs text-slate-500 mt-1"><!--Espaço reservado para incorporar o mapa oficial do CABF.--></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 7F. FOOTER ================= -->
+  <footer class="bg-cabf-primary text-blue-100 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="lg:col-span-2">
+          <p class="font-extrabold text-lg text-white mb-2">Colégio Académico Bright Future (CABF)</p>
+          <p class="text-sm text-blue-100/80 max-w-md leading-relaxed">
+            "Construindo juntos um futuro brilhante." Comprometidos com a excelência académica, a formação humana e o desenvolvimento integral dos nossos estudantes.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegação</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+            <li><a href="#ensino" class="hover:text-white transition-colors">Ensino</a></li>
+            <li><a href="#galeria" class="hover:text-white transition-colors">Galeria</a></li>
+            <li><a href="#contactos" class="hover:text-white transition-colors">Contactos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Contactos</h4>
+          <ul class="space-y-2 text-sm text-blue-100/80">
+            <li>Moçambique</li>
+            <li>Contacto oficial a confirmar</li>
+            <li>[Inserir telefone oficial]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 text-center sm:text-left text-xs text-blue-200/70">
+        © 2026 Colégio Académico Bright Future. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#091C36]/95 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <button id="lightbox-close" type="button" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Fechar">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-prev" type="button" class="absolute left-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Anterior">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-next" type="button" class="absolute right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Seguinte">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-blue-100 text-sm font-medium mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      // Header shadow on scroll
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 15);
+      }, { passive: true });
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function toggleMenu(forceClose = false) {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        const open = forceClose ? false : !isOpen;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenu.style.maxHeight = open ? mobileMenu.scrollHeight + 'px' : '0px';
+        mobileMenu.style.opacity = open ? '1' : '0';
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => toggleMenu(true)));
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Animated counters in Stats Bar
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counters = document.querySelectorAll('.stat-counter');
+      let countersStarted = false;
+
+      function runCounters() {
+        if (countersStarted || prefersReduced) return;
+        countersStarted = true;
+        counters.forEach(counter => {
+          const target = parseInt(counter.dataset.target, 10);
+          const prefix = counter.dataset.prefix || '';
+          const suffix = counter.dataset.suffix || '';
+          const duration = 1400;
+          const start = performance.now();
+
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.floor(eased * target);
+            counter.textContent = `${prefix}${value}${suffix}`;
+            if (progress < 1) requestAnimationFrame(step);
+            else counter.textContent = `${prefix}${target}${suffix}`;
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      const statsSection = document.getElementById('stats-section');
+      if (statsSection && 'IntersectionObserver' in window) {
+        const statsObs = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            runCounters();
+            statsObs.disconnect();
+          }
+        }, { threshold: 0.3 });
+        statsObs.observe(statsSection);
+      }
+
+      // Gallery filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-cabf-primary', 'text-white');
+            b.classList.add('bg-cabf-surface', 'text-slate-700');
+          });
+          btn.classList.add('bg-cabf-primary', 'text-white');
+          btn.classList.remove('bg-cabf-surface', 'text-slate-700');
+          galleryItems.forEach(item => {
+            item.classList.toggle('hidden', !(filter === 'all' || item.dataset.category === filter));
+          });
+        });
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      let currentIndex = 0;
+
+      const visibleItems = () => galleryItems.filter(i => !i.classList.contains('hidden'));
+      const openLightbox = idx => {
+        const items = visibleItems();
+        if (!items.length) return;
+        currentIndex = (idx + items.length) % items.length;
+        lightboxImg.src = items[currentIndex].dataset.src;
+        lightboxCaption.textContent = items[currentIndex].dataset.caption;
+        lightbox.classList.replace('hidden', 'flex');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeLightbox = () => {
+        lightbox.classList.replace('flex', 'hidden');
+        document.body.style.overflow = '';
+      };
+
+      galleryItems.forEach(item => item.addEventListener('click', () => openLightbox(visibleItems().indexOf(item))));
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentIndex - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentIndex + 1));
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+
+      // Contact form validation
+      const form = document.getElementById('form-contacto');
+      const feedback = document.getElementById('form-feedback');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
+        if (!form.nome.value.trim() || !form.contacto.value.trim() || !form.mensagem.value.trim()) {
+          feedback.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+          feedback.classList.add('bg-red-50', 'text-red-700');
+          return;
+        }
+        feedback.textContent = 'Obrigado! A sua mensagem foi validada com sucesso.';
+        feedback.classList.add('bg-emerald-50', 'text-emerald-700');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
